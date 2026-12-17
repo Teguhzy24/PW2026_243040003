@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// Satu tabel "Tugas" dengan 6 kolom (ada Int, String, Boolean, dan DateTime)
+model Tugas {
+  id        Int      @id @default(autoincrement()) // Int      : nomor urut otomatis (Primary Key)
+  judul     String                                  // String   : judul tugas
+  matkul    String   @default("Umum")               // String   : mata kuliah
+  selesai   Boolean  @default(false)                // Boolean  : status selesai atau belum
+  tenggat   DateTime                                // DateTime : batas pengumpulan
+  createdAt DateTime @default(now())                // DateTime : waktu dibuat (otomatis)
+}
